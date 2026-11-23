@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SafeNest Privacy Policy</title>
+  <style>
+    :root {
+      --bg: #f6f8f7;
+      --surface: #ffffff;
+      --text: #16241f;
+      --muted: #4b5d56;
+      --primary: #0f766e;
+      --primary-soft: #e6f4f1;
+      --border: #dce5e1;
+      --accent: #0f4c5c;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f1614;
+        --surface: #16201d;
+        --text: #e8f1ee;
+        --muted: #a8bbb4;
+        --primary: #4fd1c5;
+        --primary-soft: #1a3330;
+        --border: #273834;
+        --accent: #81e6d9;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+    header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+      margin-bottom: 24px;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 0.85rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.95rem;
+      line-height: 1.25;
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin: 0;
+    }
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px 28px;
+      margin-bottom: 18px;
+    }
+    h2 {
+      margin: 0 0 12px;
+      font-size: 1.25rem;
+      color: var(--accent);
+    }
+    h3 {
+      margin: 16px 0 8px;
+      font-size: 1.02rem;
+    }
+    p { margin: 0 0 12px; }
+    p:last-child { margin-bottom: 0; }
+    ul {
+      margin: 8px 0 12px;
+      padding-left: 20px;
+    }
+    li { margin-bottom: 6px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 0.94rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--primary-soft);
+      color: var(--text);
+      font-weight: 600;
+    }
+    .callout {
+      background: var(--primary-soft);
+      border-left: 4px solid var(--primary);
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin: 12px 0;
+      font-size: 0.95rem;
+    }
+    a { color: var(--primary); }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-top: 28px;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <span class="badge">Privacy-First Parental Safety</span>
+      <h1>Privacy Policy for SafeNest</h1>
+      <p class="meta">
+        <strong>Application:</strong> SafeNest (<code>com.soloprono.safenest</code>)<br />
+        <strong>Effective Date:</strong> November 22, 2026<br />
+        <strong>Contact:</strong> <a href="mailto:tuyenctbk@gmail.com">tuyenctbk@gmail.com</a>
+      </p>
+    </header>
+
+    <section>
+      <h2>1. Overview &amp; Privacy-First Architecture</h2>
+      <p>
+        SafeNest is a parental control and family digital safety application designed for parents and legal guardians.
+        We built SafeNest around an <strong>on-device-first</strong> architecture so that sensitive content inspection,
+        DNS filtering, category time-limit enforcement, weekly wellbeing summaries, and baseline AI safety coaching happen locally on your Android device whenever possible.
+      </p>
+      <div class="callout">
+        SafeNest does <strong>not</strong> sell personal data, does <strong>not</strong> display third-party advertising,
+        does <strong>not</strong> route your internet traffic through remote VPN servers, does <strong>not</strong>
+        upload raw message contents or full browsing histories to our servers, and <strong>never</strong> uploads your personal BYOK Gemini API key to Firebase or SafeNest servers.
+      </div>
+    </section>
+
+    <section>
+      <h2>2. Information Processed Strictly On-Device</h2>
+      <p>The following features execute locally on the Android device and are never transmitted to third-party ad networks or remote SafeNest content servers:</p>
+      <ul>
+        <li>
+          <strong>Local DNS Filtering &amp; Category Time-Limit Enforcement (Android <code>VpnService</code>):</strong>
+          When you enable the Local DNS Shield, SafeNest establishes a local loopback VPN interface solely to inspect
+          DNS lookup requests on UDP port 53. Blocked domains (based on your selected safety categories, custom blocklists,
+          and Category Time Limits when a daily app-category budget is reached) receive an immediate local sinkhole response (<code>0.0.0.0</code>).
+          Allowed domain queries are forwarded directly to Cloudflare Family DNS (<code>1.1.1.3</code> / <code>1.0.0.3</code>) for resolution.
+          Non-DNS internet traffic is not inspected or proxied.
+        </li>
+        <li>
+          <strong>On-Device Notification &amp; Text Safety Scanning:</strong>
+          If you explicitly grant Android Notification Access, SafeNest runs a 3-stage on-device safety pipeline
+          (lexicon check, phonetic/obfuscation normalization, and on-device semantic scoring) to detect indicators of
+          cyberbullying, self-harm risk, predatory grooming, or phishing. Raw notification text is discarded from memory
+          immediately after local evaluation. Only privacy-redacted risk summaries (with sensitive snippets masked) are stored
+          so parents can review alerts.
+        </li>
+        <li>
+          <strong>Screen-Time, Category Budgets &amp; Weekly Wellbeing Summaries:</strong>
+          If you grant Usage Access (<code>PACKAGE_USAGE_STATS</code>), SafeNest computes daily app usage totals,
+          per-category budgets (Games, Video, Social, etc.), statistical rhythm anomalies (e.g., late-night spikes),
+          and Weekly Summary trend comparisons locally on the device.
+        </li>
+        <li>
+          <strong>On-Device Free AI Safety Coach &amp; Risk Advisor (Tier 3):</strong>
+          SafeNest includes an always-free, offline-capable Parent AI Safety Coach, Risk Checker, and Weekly Coaching Brief generator
+          that executes deterministic safety rules, domain checks, and parenting guidance locally on your device with zero cloud API calls.
+        </li>
+        <li>
+          <strong>Parent PIN &amp; Child Guard Mode:</strong>
+          Your optional 4-digit Parent PIN is stored locally in Android Jetpack DataStore as a salted SHA-256 cryptographic
+          hash—never in plaintext and never synced to the cloud.
+        </li>
+        <li>
+          <strong>Local Event Telemetry &amp; Smart Prompt Cooldowns:</strong>
+          SafeNest records lightweight local interaction counts (such as session count, feature actions, and prompt dismissal
+          timestamps) exclusively in on-device Jetpack DataStore to ensure update, rating, and sharing prompts are shown
+          politely and never spammed. This local telemetry is not sent to third-party analytics providers.
+        </li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>3. Optional BYOK Cloud AI &amp; Android Photo Picker</h2>
+      <p>
+        Parents may optionally configure their own personal Google Gemini API key (<strong>BYOK — Bring Your Own Key</strong>)
+        in AI Engine Settings to unlock deeper cloud coaching and screenshot risk checks. Using BYOK is entirely optional;
+        SafeNest works fully in On-Device Free mode without an API key.
+      </p>
+      <ul>
+        <li>
+          <strong>Local-Only API Key Storage:</strong> Your personal Gemini API key is saved exclusively in on-device Jetpack DataStore
+          and sent directly from your device to Google's Gemini API endpoint (<code>generativelanguage.googleapis.com</code>) via the
+          <code>x-goog-api-key</code> header. SafeNest never collects, views, or stores your API key on SafeNest or Firestore servers.
+        </li>
+        <li>
+          <strong>Automatic Local PII Redaction:</strong> Before any prompt leaves your device in BYOK mode, SafeNest automatically masks
+          email addresses (<code>[EMAIL]</code>), phone numbers (<code>[NUMBER]</code>), 4–8 digit verification/OTP codes (<code>[CODE]</code>),
+          and social handles (<code>[USER]</code>).
+        </li>
+        <li>
+          <strong>Smart Eco Lite &amp; Budget Guardrails:</strong> Prompts are deduplicated locally for 45 seconds, conversation context is capped
+          to the most recent turns, and SafeNest can automatically route to Eco Lite mode or fall back to Tier 3 On-Device Free mode
+          whenever your daily budget cap or rate limits are reached.
+        </li>
+        <li>
+          <strong>Zero-Permission Android Photo Picker (<code>PickVisualMedia</code>):</strong> When you choose to attach a screenshot in the Risk Advisor,
+          SafeNest uses the system Android Photo Picker—requiring <strong>zero</strong> broad media or external storage permissions.
+          Only the single image you select is downscaled in memory (max 1024px JPEG, never saved to SafeNest storage) and analyzed transiently
+          via your BYOK key when enabled.
+        </li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>4. Information Stored in Your Cloud Account (Firebase)</h2>
+      <p>
+        SafeNest uses Google Firebase Authentication (via Google Sign-In / Android Credential Manager) and Cloud Firestore
+        so parents can securely persist and synchronize family rules across sessions. Only the parent or legal guardian signs in.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Data Category</th>
+            <th>Details Stored</th>
+            <th>Purpose</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Parent Account Identity</td>
+            <td>Firebase User ID (UID), display name, email address, and profile photo URL from Google Sign-In.</td>
+            <td>Authenticate the parent dashboard and enforce strict per-parent Firestore security rules.</td>
+          </tr>
+          <tr>
+            <td>Child Profiles, Rules &amp; Category Limits</td>
+            <td>Nickname/label, age group, daily screen-time limit, bedtime hours, DNS category toggles, category daily budgets, and custom blocked domains.</td>
+            <td>Persist and synchronize parental settings configured by the guardian.</td>
+          </tr>
+          <tr>
+            <td>Usage Summaries</td>
+            <td>Aggregated daily screen-time minutes and top app category summaries per child profile.</td>
+            <td>Display family digital wellbeing insights and weekly trend comparisons on the parent dashboard.</td>
+          </tr>
+          <tr>
+            <td>Redacted Safety Alerts</td>
+            <td>Severity level, risk category, timestamp, review status, and privacy-redacted alert summary.</td>
+            <td>Notify the parent of potential safety concerns while protecting raw message privacy.</td>
+          </tr>
+          <tr>
+            <td>Hybrid AI Usage Quota Ledger</td>
+            <td>Per-period request counters (<code>cloudRequestsUsed</code>, feature channel counts), daily grace credit flag, Eco Lite preference, daily cap, and period key (<code>dateIso</code>). Never contains your BYOK key or raw prompts.</td>
+            <td>Synchronize daily/monthly AI budget guardrails cleanly across devices using atomic rollover tracking.</td>
+          </tr>
+        </tbody>
+      </table>
+      <p style="margin-top: 12px;">
+        Cloud Firestore security rules restrict every family document and usage quota ledger so that only the authenticated parent account
+        that owns those records can read, modify, or delete them.
+      </p>
+    </section>
+
+    <section>
+      <h2>5. Android Permissions &amp; Prominent Disclosures</h2>
+      <p>SafeNest adheres to the principle of least privilege. Sensitive permissions are strictly optional, require explicit user action, and are accompanied by clear in-app disclosures before Android system prompts appear:</p>
+      <ul>
+        <li><strong><code>INTERNET</code> &amp; <code>ACCESS_NETWORK_STATE</code>:</strong> Required for parent Google Sign-In, Firestore synchronization, forwarding allowed DNS queries, and optional user-initiated BYOK Gemini requests.</li>
+        <li><strong><code>BIND_VPN_SERVICE</code> (Local DNS Shield):</strong> Used strictly to run an on-device local DNS filter (UDP port 53). No traffic is routed to any SafeNest VPN server.</li>
+        <li><strong><code>PACKAGE_USAGE_STATS</code> (Usage Access):</strong> Optional; requested via Android Settings only when the parent enables real device screen-time synchronization and Category Time Limits.</li>
+        <li><strong><code>BIND_NOTIFICATION_LISTENER_SERVICE</code> (Notification Access):</strong> Optional; requested via Android Settings only when the parent enables on-device safety alert scanning.</li>
+        <li><strong><code>FOREGROUND_SERVICE</code> &amp; <code>FOREGROUND_SERVICE_SPECIAL_USE</code>:</strong> Keeps the local DNS filter active reliably with a persistent status notification while enabled.</li>
+        <li><strong><code>POST_NOTIFICATIONS</code>:</strong> Optional (Android 13+); displays persistent DNS shield status, local parent safety alerts, and optional Weekly Screen-Time Summary reports.</li>
+      </ul>
+      <p>
+        SafeNest does <strong>not</strong> request broad external storage permissions (<code>READ_EXTERNAL_STORAGE</code> / <code>READ_MEDIA_IMAGES</code>),
+        <code>QUERY_ALL_PACKAGES</code>, camera, microphone, SMS, call logs, contacts, or background GPS location permissions.
+      </p>
+    </section>
+
+    <section>
+      <h2>6. Children's Privacy (COPPA &amp; GDPR-K Compliance)</h2>
+      <p>
+        SafeNest is intended to be installed, configured, and controlled exclusively by a parent or legal guardian.
+        Children do not create accounts or sign in to SafeNest. Any child profile nickname or schedule settings are entered
+        solely by the parent to manage digital safety for their family. We do not knowingly collect personal contact
+        information directly from children under 13 (or the applicable age of digital consent in your jurisdiction), and
+        we never use child profile information for profiling, behavioral advertising, or commercial resale.
+      </p>
+    </section>
+
+    <section>
+      <h2>7. Third-Party Services &amp; External Links</h2>
+      <ul>
+        <li><strong>Google Firebase (Authentication &amp; Cloud Firestore):</strong> Provides encrypted authentication and cloud database storage in transit (TLS) and at rest.</li>
+        <li><strong>Cloudflare Family DNS (<code>1.1.1.3</code> / <code>1.0.0.3</code>):</strong> Receives standard DNS resolution requests for non-blocked domains when the Local DNS Shield is enabled.</li>
+        <li><strong>Google Gemini API (Optional BYOK Only):</strong> Only contacted directly from your device if you explicitly enter your own Gemini API key and choose BYOK Cloud mode for AI coaching or Risk Advisor checks.</li>
+        <li><strong>Google Play Store:</strong> When you tap "Update on Play" or "Rate on Play", SafeNest opens the official Google Play Store listing. Sharing uses Android's native share sheet and shares only the Play Store link—never your family rules or personal data.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>8. Data Retention, Security &amp; Your Deletion Rights</h2>
+      <ul>
+        <li><strong>In-App Control:</strong> You can modify or delete child profiles, custom blocked domains, category limits, alert records, or remove your local BYOK API key at any time inside SafeNest, or disable local permissions in Android System Settings.</li>
+        <li><strong>Local Data Removal:</strong> Clearing app storage or uninstalling SafeNest immediately deletes all local DataStore records (PIN hash, Child Guard state, BYOK key, local quota mirror, and local engagement logs).</li>
+        <li><strong>Account &amp; Cloud Data Deletion:</strong> To request complete deletion of your Firebase Authentication account and all associated Firestore family and quota records, email <a href="mailto:tuyenctbk@gmail.com">tuyenctbk@gmail.com</a> from your registered Google email address with the subject <em>"SafeNest Account Deletion Request"</em>. Requests are fulfilled within 30 days.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>9. Changes to This Privacy Policy</h2>
+      <p>
+        We may update this Privacy Policy from time to time to reflect improvements to SafeNest or changes in applicable
+        privacy regulations. The "Effective Date" at the top of this page indicates when the latest revision took effect.
+      </p>
+    </section>
+
+    <section>
+      <h2>10. Contact Us</h2>
+      <p>
+        If you have questions about this Privacy Policy, our on-device privacy architecture, or your data rights,
+        please contact us at <a href="mailto:tuyenctbk@gmail.com">tuyenctbk@gmail.com</a>.
+      </p>
+    </section>
+
+    <footer>
+      &copy; 2026 SafeNest. Built for privacy-first family digital safety.
+    </footer>
+  </main>
+</body>
+</html>
