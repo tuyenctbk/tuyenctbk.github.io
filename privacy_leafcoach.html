@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — LeafCoach</title>
+  <style>
+    :root {
+      --bg: #f6f8f5;
+      --surface: #ffffff;
+      --ink: #1a241b;
+      --muted: #526155;
+      --accent: #2d6a4f;
+      --accent-soft: #e9f3ed;
+      --border: #dce5de;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #101611;
+        --surface: #182019;
+        --ink: #edf3ee;
+        --muted: #a6b5a9;
+        --accent: #6ec495;
+        --accent-soft: #1f2e24;
+        --border: #28362b;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 16px 64px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
+      line-height: 1.65;
+    }
+    main {
+      max-width: 780px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 36px 32px;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.04);
+    }
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+      margin-bottom: 12px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.9rem;
+      line-height: 1.25;
+    }
+    .meta {
+      margin: 0 0 28px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    h2 {
+      margin: 28px 0 10px;
+      font-size: 1.2rem;
+      color: var(--accent);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+    }
+    p, li {
+      font-size: 0.98rem;
+      color: var(--ink);
+    }
+    ul {
+      padding-left: 20px;
+      margin: 8px 0 16px;
+    }
+    li { margin-bottom: 8px; }
+    .callout {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin: 18px 0;
+      font-size: 0.95rem;
+    }
+    a {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+    footer {
+      margin-top: 36px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    @media (max-width: 600px) {
+      main { padding: 24px 18px; }
+      h1 { font-size: 1.55rem; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <span class="badge">Offline-First &amp; Privacy-Focused</span>
+    <h1>Privacy Policy for LeafCoach</h1>
+    <p class="meta">
+      <strong>Package Name:</strong> com.soloprono.leafcoach<br />
+      <strong>Effective Date:</strong> December 3, 2026<br />
+      <strong>Contact:</strong> <a href="mailto:tuyenctbk@gmail.com">tuyenctbk@gmail.com</a>
+    </p>
+
+    <div class="callout">
+      <strong>Summary:</strong> LeafCoach is designed as an offline-first plant care companion.
+      Your greenhouse inventory, care logs, room microclimates, and reminder schedules stay on your
+      device. We do not require an account, we do not sell personal data, and we do not include
+      third-party advertising SDKs.
+    </div>
+
+    <h2>1. Information Stored Locally on Your Device</h2>
+    <p>
+      All core botanical records you create in LeafCoach are stored locally on your Android device
+      using an on-device Room SQLite database and SharedPreferences. This includes:
+    </p>
+    <ul>
+      <li>Plant profiles (nicknames, species, rooms, pot material, drainage, soil mix, notes, and user-chosen plant photos).</li>
+      <li>Watering, fertilizing, repotting, moisture check-in logs, and ambient light measurements.</li>
+      <li>Room microclimate settings, local diagnosis history, Day-7 recovery records, and NFC pot tag links.</li>
+      <li>Local app usage counters and engagement event logs used solely on-device to throttle reminder, rating, share, and update prompts so they appear infrequently.</li>
+    </ul>
+    <p>
+      This local information is not uploaded to any developer-operated server unless you explicitly
+      invoke an optional cloud AI diagnosis or export a backup file yourself.
+    </p>
+
+    <h2>2. Optional AI Features (Firebase AI Logic &amp; Personal API Key)</h2>
+    <p>
+      LeafCoach offers optional AI-assisted tools, including Plant Doctor leaf triage, Snap-to-Add
+      plant identification, Day-7 photo recovery comparison, and Follow-Up Care Coach Q&amp;A.
+    </p>
+    <ul>
+      <li><strong>User-Initiated Requests Only:</strong> Plant photos and soil/pot context notes are transmitted only when you explicitly tap an AI action button.</li>
+      <li><strong>Firebase AI Logic &amp; App Check:</strong> Default cloud AI requests are sent securely over HTTPS to Google's Gemini API via Firebase AI Logic and protected by Firebase App Check to prevent automated abuse. Please refer to <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google's Privacy Policy</a> and <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener noreferrer">Firebase Privacy and Security</a> for how Google processes API requests.</li>
+      <li><strong>Optional Personal API Key (BYOK):</strong> If you choose to enter your own Gemini API key in Tools, the key is stored locally on your device and used exclusively to authenticate your direct requests to Google's Gemini API.</li>
+      <li><strong>Offline Alternatives:</strong> Offline Rule Triage, the offline ASPCA pet toxicity reference table, adaptive moisture scheduling, and the Ambient Light Meter operate without sending data to cloud AI services.</li>
+    </ul>
+
+    <h2>3. Device Permissions &amp; How They Are Used</h2>
+    <p>LeafCoach follows least-privilege access and requests permissions only when you use a feature that needs them:</p>
+    <ul>
+      <li><strong>Camera (<code>CAMERA</code>):</strong> Used for the optical Ambient Light Meter (real-time brightness calculation performed strictly on-device; light meter frames are never saved or uploaded) and for capturing plant or leaf photos when you tap Camera in Snap-to-Add, Plant Doctor, or Recovery Check.</li>
+      <li><strong>Microphone (<code>RECORD_AUDIO</code>):</strong> Requested only when you tap Voice Check-In or the microphone icon in Care Coach. Voice input is processed through Android's system SpeechRecognizer; LeafCoach does not record or archive audio files.</li>
+      <li><strong>Notifications (<code>POST_NOTIFICATIONS</code>):</strong> Used with Android WorkManager to deliver locally scheduled watering check-in reminders and quick-action notifications.</li>
+      <li><strong>NFC (<code>NFC</code>):</strong> Used only to read the passive unique identifier (UID) of an NFC sticker you tap on a plant pot so LeafCoach can open the matching local plant card.</li>
+      <li><strong>Photo Selection &amp; Local Backups (Zero Storage Permission):</strong> Gallery image selection uses the Android Photo Picker (<code>PickVisualMedia</code>), and JSON backup/restore uses the Android Storage Access Framework (SAF). LeafCoach never requests broad external storage or media library permissions.</li>
+      <li><strong>Internet (<code>INTERNET</code>):</strong> Used only for user-initiated AI requests, checking external links you tap, or opening Google Play.</li>
+    </ul>
+
+    <h2>4. External Services &amp; Voluntary Support Links</h2>
+    <ul>
+      <li><strong>Nearby Nurseries:</strong> Tapping "Open in Maps" launches your device's maps or browser application with a general search query. LeafCoach does not request or collect GPS location permissions.</li>
+      <li><strong>Voluntary Support (PayPal / Ko-fi):</strong> Optional developer support links open PayPal or Ko-fi externally in your browser or payment app. LeafCoach never accesses, processes, or stores credit cards, bank accounts, or billing information.</li>
+      <li><strong>App Store &amp; Share Sheets:</strong> Rating, updating, or sharing LeafCoach uses standard Android intents to open Google Play or the system share sheet.</li>
+    </ul>
+
+    <h2>5. Data Retention, Backups &amp; Deletion</h2>
+    <p>
+      You maintain full control over your data at all times:
+    </p>
+    <ul>
+      <li>Export a portable JSON backup of your local greenhouse at any time from the Tools tab.</li>
+      <li>Delete individual plants, remove a stored personal API key, or clear local data directly inside the app.</li>
+      <li>Permanently erase all locally stored data by clearing LeafCoach's app storage in Android Settings or uninstalling the application.</li>
+    </ul>
+
+    <h2>6. Children's Privacy</h2>
+    <p>
+      LeafCoach is intended for general audiences and is not directed to children under 13 years of
+      age (or the minimum age required in your jurisdiction). We do not knowingly collect personal
+      information from children.
+    </p>
+
+    <h2>7. Changes to This Privacy Policy</h2>
+    <p>
+      We may update this Privacy Policy to reflect new features or regulatory requirements. Any
+      changes will be posted on this page with an updated effective date.
+    </p>
+
+    <h2>8. Contact Us</h2>
+    <p>
+      If you have questions or requests regarding this Privacy Policy or LeafCoach's privacy
+      practices, please contact the developer at:
+      <a href="mailto:tuyenctbk@gmail.com">tuyenctbk@gmail.com</a>.
+    </p>
+
+    <footer>
+      &copy; 2026 LeafCoach (com.soloprono.leafcoach). All rights reserved.
+    </footer>
+  </main>
+</body>
+</html>
