@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — Ramble</title>
+  <style>
+    :root {
+      --bg: #FAF7F2;
+      --surface: #FFFFFF;
+      --ink: #1A1917;
+      --muted: #5C5751;
+      --accent: #E64A2E;
+      --secondary: #1F6F54;
+      --border: #E6E0D6;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #141311;
+        --surface: #1E1C19;
+        --ink: #F4EFE8;
+        --muted: #B6AFA5;
+        --accent: #F0684D;
+        --secondary: #4EB08D;
+        --border: #302D28;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 16px 64px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.65;
+    }
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 36px 28px;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 20px;
+      margin-bottom: 24px;
+    }
+    .dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--accent);
+      margin-right: 8px;
+      vertical-align: middle;
+    }
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--secondary);
+      margin: 0 0 8px;
+    }
+    h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 32px;
+      line-height: 1.2;
+      margin: 0 0 8px;
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 14px;
+      margin: 0;
+    }
+    h2 {
+      font-size: 20px;
+      margin: 28px 0 10px;
+      color: var(--ink);
+    }
+    p, li { color: var(--ink); font-size: 15px; }
+    ul { padding-left: 20px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 14px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: var(--bg);
+      font-weight: 600;
+    }
+    .callout {
+      border-left: 4px solid var(--secondary);
+      background: var(--bg);
+      padding: 14px 16px;
+      border-radius: 0 12px 12px 0;
+      margin: 18px 0;
+    }
+    a { color: var(--accent); }
+    footer {
+      margin-top: 32px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow"><span class="dot"></span>Ramble — Voice Notes &amp; Tasks</p>
+      <h1>Privacy Policy</h1>
+      <p class="meta">Effective date: December 23, 2026 · Package: <code>com.soloprono.rambleaction</code></p>
+    </header>
+
+    <div class="callout">
+      <strong>Privacy Summary:</strong> Ramble is built local-first. Your voice recordings, transcripts, notes, tags, workspaces, and task checklists are stored directly on your device. We do not display ads, do not use advertising SDKs, and do not sell your personal information.
+    </div>
+
+    <h2>1. Information Stored on Your Device</h2>
+    <p>When you use Ramble, the app creates and stores the following data locally on your Android device using on-device storage (Room SQLite database and Jetpack DataStore):</p>
+    <ul>
+      <li>Voice audio recordings saved inside app-private storage.</li>
+      <li>Transcripts, organized notes, custom output modes, tags, workspaces, pinned/archived states, and flagged timestamp moments.</li>
+      <li>Tasks, priorities, due hints, and scheduled reminder metadata.</li>
+      <li>Optional attached photos selected via the zero-permission Android Photo Picker (Ramble never requests broad photo or storage access).</li>
+      <li>App preferences such as theme, reading text size, auto-filing preference, and local monthly AI usage counters.</li>
+      <li>Local-only app event counters (such as notes saved, tasks completed, and prompt cooldown dates) used solely on your device to avoid repeating update, rate, or share prompts.</li>
+    </ul>
+
+    <h2>2. Optional AI Processing &amp; Third-Party Services</h2>
+    <p>Ramble supports both offline capture and optional cloud AI features to organize voice notes, transcribe audio, summarize notes, and answer questions about your notes:</p>
+    <ul>
+      <li><strong>Firebase AI Logic (Gemini API) &amp; App Check:</strong> When you actively trigger AI note polishing, voice transcription, Daily Summary, or Ask My Notes while online, only the relevant audio clip, selected note text, attached photo, or question is transmitted over encrypted HTTPS to Google Firebase AI Logic services to generate your requested output.</li>
+      <li><strong>Optional Bring-Your-Own Key (BYOK):</strong> If you choose to enter your own API key in Settings, the key is encrypted on your device using Android Keystore (AES-256-GCM) and used only to send requests directly from your device to the provider you selected.</li>
+      <li><strong>No Account Required:</strong> Ramble does not require account registration or login to record, edit, search, or manage notes.</li>
+      <li><strong>Offline &amp; Basic Fallback:</strong> If you are offline or choose not to use cloud AI, your notes continue to save locally with on-device cleanup and Android SpeechRecognizer dictation (when supported by your device).</li>
+    </ul>
+
+    <h2>3. Android Permissions We Use</h2>
+    <p>Ramble requests only the minimum permissions necessary for its core voice-note features:</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Permission</th>
+          <th>Purpose</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>RECORD_AUDIO</code></td>
+          <td>Captures voice notes and powers Focus Walk Mode recording and voice search when you tap record.</td>
+        </tr>
+        <tr>
+          <td><code>FOREGROUND_SERVICE</code> &amp; <code>FOREGROUND_SERVICE_MICROPHONE</code></td>
+          <td>Allows active voice recordings to continue safely with screen off or in your pocket, with visible Pause/Stop notification controls.</td>
+        </tr>
+        <tr>
+          <td><code>POST_NOTIFICATIONS</code></td>
+          <td>Shows recording controls, background note-ready alerts, and task reminders you explicitly schedule.</td>
+        </tr>
+        <tr>
+          <td><code>USE_BIOMETRIC</code></td>
+          <td>Optional app-lock protection using your device's fingerprint, face, or screen lock when enabled in Settings.</td>
+        </tr>
+        <tr>
+          <td><code>INTERNET</code> &amp; <code>ACCESS_NETWORK_STATE</code></td>
+          <td>Checks connectivity for offline queuing and runs optional AI features you request.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>4. Calendar, Email, Share &amp; External Apps</h2>
+    <p>When you tap "Add to Calendar", "Draft Email", "Share", or "Copy for AI", Ramble opens your chosen app using standard Android Intents so you always review and confirm actions before anything is sent or saved externally.</p>
+
+    <h2>5. Advertising, Analytics &amp; Tracking</h2>
+    <ul>
+      <li>Ramble contains <strong>no advertising SDKs</strong> and serves <strong>no third-party ads</strong>.</li>
+      <li>We do <strong>not</strong> sell, rent, or trade your personal data or voice recordings to data brokers or marketers.</li>
+    </ul>
+
+    <h2>6. Data Retention, Export &amp; Deletion</h2>
+    <p>You maintain complete control over your data:</p>
+    <ul>
+      <li>Delete individual notes, remove attached audio files or photos, or empty Recently Deleted at any time inside the app.</li>
+      <li>Export notes as Markdown, PDF, or plain text via standard Android sharing.</li>
+      <li>Uninstalling Ramble or clearing app storage in Android Settings permanently removes all local data stored by the app.</li>
+    </ul>
+
+    <h2>7. Children's Privacy</h2>
+    <p>Ramble is a general productivity tool not directed at children under 13 (or the equivalent minimum age in your jurisdiction). We do not knowingly collect personal information from children.</p>
+
+    <h2>8. Changes to This Policy</h2>
+    <p>We may update this Privacy Policy as features evolve. Any updates will be reflected by changing the effective date above and making the revised policy accessible from the store listing.</p>
+
+    <h2>9. Contact</h2>
+    <p>If you have questions or requests regarding privacy or this policy, contact the developer at:</p>
+    <p><strong>Email:</strong> <a href="mailto:tuyenctbk@gmail.com">tuyenctbk@gmail.com</a></p>
+
+    <footer>
+      &copy; 2026 Ramble · All rights reserved. Built with local-first privacy.
+    </footer>
+  </main>
+</body>
+</html>
