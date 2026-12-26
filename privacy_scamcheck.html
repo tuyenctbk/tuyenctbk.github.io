@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy - ScamCheck</title>
+    <style>
+        :root {
+            --bg-color: #f8fafc;
+            --text-color: #0f172a;
+            --primary: #0284c7;
+            --card-bg: #ffffff;
+            --border-color: #e2e8f0;
+            --muted: #64748b;
+        }
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-color: #0b1320;
+                --text-color: #f1f5f9;
+                --primary: #38bdf8;
+                --card-bg: #131e31;
+                --border-color: #24344d;
+                --muted: #94a3b8;
+            }
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 24px 16px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 36px 32px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            border: 1px solid var(--border-color);
+        }
+        h1 {
+            color: var(--primary);
+            font-size: 2rem;
+            margin-top: 0;
+            margin-bottom: 8px;
+        }
+        .effective-date {
+            color: var(--muted);
+            font-size: 0.95rem;
+            margin-bottom: 24px;
+        }
+        h2 {
+            font-size: 1.25rem;
+            margin-top: 28px;
+            margin-bottom: 12px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 6px;
+        }
+        p, li {
+            font-size: 1rem;
+            color: var(--text-color);
+        }
+        ul {
+            padding-left: 20px;
+        }
+        li {
+            margin-bottom: 6px;
+        }
+        .badge {
+            display: inline-block;
+            background: #e0f2fe;
+            color: #0369a1;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+        @media (prefers-color-scheme: dark) {
+            .badge {
+                background: #0c4a6e;
+                color: #bae6fd;
+            }
+        }
+        .contact-box {
+            background: var(--bg-color);
+            border: 1px solid var(--border-color);
+            padding: 16px 20px;
+            border-radius: 10px;
+            margin-top: 24px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Privacy Policy</h1>
+        <div class="badge">Privacy-First &bull; Offline-First Architecture</div>
+        <div class="effective-date">Effective Date: December 26, 2026 &bull; Application: ScamCheck (com.soloprono.scamcheck)</div>
+
+        <p><strong>ScamCheck</strong> ("we", "our", or "the app") is committed to protecting your privacy. This Privacy Policy explains how information is handled when you use the ScamCheck Android mobile application.</p>
+
+        <h2>1. Core Privacy Principles</h2>
+        <ul>
+            <li><strong>No Account Required:</strong> You never need to sign up, log in, or provide personal credentials to use ScamCheck.</li>
+            <li><strong>Zero Advertising &amp; Zero Tracking:</strong> The application does not contain ad networks, commercial ad SDKs, or third-party behavioral trackers.</li>
+            <li><strong>Zero Broad Storage Permissions:</strong> ScamCheck uses the zero-permission Android Photo Picker. It never requests or reads your device's media storage or personal files.</li>
+            <li><strong>Device-Local Storage:</strong> Scan history, trusted contacts, and preferences remain on your device and are never synced to a remote marketing server.</li>
+        </ul>
+
+        <h2>2. Information Processing and Device Features</h2>
+        <h3>A. Screenshot and Camera Scanning</h3>
+        <ul>
+            <li><strong>On-Device Optical Character Recognition (OCR):</strong> When you pick chat screenshots or take a photo of suspicious letters/screens, text and links are extracted locally on your device using on-device ML Kit OCR.</li>
+            <li><strong>Temporary Camera Captures:</strong> Photos taken using the system camera are stored temporarily in private app cache and are automatically deleted after analysis.</li>
+            <li><strong>Privacy Masking (PII Redaction):</strong> In Privacy Mode, the app locally masks sensitive information (including one-time passwords, credit card numbers, and phone numbers) before any cloud-assisted analysis is initiated.</li>
+        </ul>
+
+        <h3>B. Link Inspection &amp; Shortened URL Forensics</h3>
+        <p>When an analyzed message contains shortened links (e.g., bit.ly, tinyurl), ScamCheck queries the HTTP redirect headers strictly to reveal the final destination domain without executing browser scripts, loading web page contents, or transmitting cookies.</p>
+
+        <h3>C. Cloud AI Verification (Optional)</h3>
+        <p>If you choose to use the AI Analysis feature, the extracted (or redacted) text is sent securely to Google Gemini AI to identify fraud indicators, psychological pressure tactics, and impersonation. No data submitted is used to track your identity or build advertising profiles.</p>
+
+        <h3>D. Trusted Family Contact</h3>
+        <p>If you configure a Trusted Family contact, their name and phone number are stored strictly on your local device in encrypted/protected private app preferences. ScamCheck uses standard Android system Share and SMS/WhatsApp intents so you maintain full control over any message you send.</p>
+
+        <h2>3. Data Retention and Deletion</h2>
+        <ul>
+            <li><strong>Scan History:</strong> All past checks are stored in a local SQLite database on your device. You can delete any individual item or clear your entire history at any time with one tap in the History screen.</li>
+            <li><strong>Uninstalling the App:</strong> Uninstalling ScamCheck completely deletes all locally stored data, preferences, and scan history.</li>
+        </ul>
+
+        <h2>4. Permissions Explained</h2>
+        <ul>
+            <li><strong>INTERNET:</strong> Required only for secure API verification of links and optional AI analysis fallback.</li>
+            <li><strong>ACCESS_NETWORK_STATE:</strong> Used to verify network connectivity prior to link tracing or AI calls.</li>
+            <li><strong>Zero Dangerous Permissions:</strong> ScamCheck does NOT request READ_EXTERNAL_STORAGE, CAMERA runtime permission (uses system camera activity contract), READ_CONTACTS, or READ_SMS.</li>
+        </ul>
+
+        <h2>5. Children's Privacy</h2>
+        <p>ScamCheck does not knowingly collect or solicit personal information from children under the age of 13. The app does not collect personal identifiers from any user.</p>
+
+        <h2>6. Changes to This Policy</h2>
+        <p>We may update this Privacy Policy from time to time. Any updates will be reflected with a revised Effective Date at the top of this document.</p>
+
+        <div class="contact-box">
+            <h3 style="margin-top: 0;">Contact Us</h3>
+            <p style="margin-bottom: 0;">If you have any questions or feedback regarding this Privacy Policy or your privacy while using ScamCheck, please contact us at: <strong>privacy@scamcheck.app</strong> or visit our support repository.</p>
+        </div>
+    </div>
+</body>
+</html>
