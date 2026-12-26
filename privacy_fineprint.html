@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy - FinePrint Contract Scanner</title>
+    <style>
+        :root {
+            --primary: #1972E8;
+            --primary-dark: #132B43;
+            --surface: #FFFFFF;
+            --bg: #F8F9FA;
+            --text-primary: #202124;
+            --text-secondary: #5F6368;
+            --border: #DADCE0;
+            --badge-bg: #E8F0FE;
+            --badge-text: #1967D2;
+            --success-bg: #E6F4EA;
+            --success-text: #137333;
+        }
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --primary: #8AB4F8;
+                --primary-dark: #D2E3FC;
+                --surface: #202124;
+                --bg: #121212;
+                --text-primary: #E8EAED;
+                --text-secondary: #9AA0A6;
+                --border: #3C4043;
+                --badge-bg: #1A365D;
+                --badge-text: #8AB4F8;
+                --success-bg: #0F381E;
+                --success-text: #81C995;
+            }
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.65;
+            color: var(--text-primary);
+            background-color: var(--bg);
+            margin: 0;
+            padding: 24px 16px;
+        }
+        .container {
+            max-width: 820px;
+            margin: 0 auto;
+            background: var(--surface);
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            padding: 40px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+        @media (max-width: 600px) {
+            .container { padding: 24px 18px; }
+        }
+        header {
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 24px;
+            margin-bottom: 32px;
+        }
+        .badge {
+            display: inline-block;
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 13px;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 100px;
+            margin-bottom: 12px;
+            letter-spacing: 0.3px;
+        }
+        .privacy-pill {
+            display: inline-block;
+            background: var(--success-bg);
+            color: var(--success-text);
+            font-size: 13px;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 100px;
+            margin-bottom: 12px;
+        }
+        h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin: 8px 0 12px 0;
+        }
+        .meta {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+        h2 {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-top: 36px;
+            margin-bottom: 14px;
+            border-left: 4px solid var(--primary);
+            padding-left: 12px;
+        }
+        h3 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-top: 20px;
+            margin-bottom: 8px;
+        }
+        p, li {
+            font-size: 15px;
+            color: var(--text-primary);
+            margin-bottom: 12px;
+        }
+        ul {
+            padding-left: 22px;
+            margin-bottom: 18px;
+        }
+        li {
+            margin-bottom: 8px;
+        }
+        .card {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 18px 20px;
+            margin: 20px 0;
+        }
+        .card-title {
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 6px;
+        }
+        a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        footer {
+            margin-top: 48px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+            font-size: 13px;
+            color: var(--text-secondary);
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <span class="badge">FinePrint</span>
+        <span class="privacy-pill">Privacy-First Architecture</span>
+        <h1>Privacy Policy</h1>
+        <div class="meta">
+            Effective Date: December 26, 2026 &bull; Version 1.0 &bull; Developer: <a href="mailto:tuyenctbk@gmail.com">tuyenctbk@gmail.com</a>
+        </div>
+    </header>
+
+    <div class="card">
+        <div class="card-title">Summary of Our Core Privacy Pledge</div>
+        <p style="margin: 0;">
+            FinePrint is designed to empower you to spot predatory fine print, unfair clauses, and auto-renewals in legal agreements. <strong>We do not sell your personal data, track your activity across apps, or retain your contracts on remote servers.</strong> Processing is offline-first by default with automatic on-device PII redaction before any optional cloud analysis.
+        </p>
+    </div>
+
+    <h2>1. Information We Do Not Collect</h2>
+    <p>FinePrint operates under a zero-surveillance design:</p>
+    <ul>
+        <li><strong>No Account Required:</strong> You do not need to register an account, sign in, or provide personal credentials to use FinePrint.</li>
+        <li><strong>No Telemetry or Ad Tracking:</strong> We do not include third-party advertising SDKs, behavioural trackers, or data-broker libraries.</li>
+        <li><strong>No Document Retention:</strong> We do not maintain a cloud database of your uploaded contracts, scans, or redline revisions.</li>
+    </ul>
+
+    <h2>2. Local On-Device Processing</h2>
+    <p>
+        By default, all contract audits, text parsing, optical character recognition (OCR), regex risk analysis, date extraction, and negotiation templates run <strong>100% locally on your device</strong>. No document text or contract images leave your device during offline deterministic analysis.
+    </p>
+
+    <h2>3. Local PII Redaction Engine</h2>
+    <p>
+        When you choose to utilize optional cloud analysis (such as Google Gemini or BYOK endpoints), FinePrint executes an <strong>on-device Personally Identifiable Information (PII) redaction filter</strong> prior to any network transmission. This engine scrubs:
+    </p>
+    <ul>
+        <li>Full personal names and entity identifiers</li>
+        <li>Physical residential and business addresses</li>
+        <li>Email addresses and phone numbers</li>
+        <li>Social Security numbers and tax identifiers</li>
+        <li>Bank account numbers and credit card numbers</li>
+    </ul>
+    <p>You may also review the exact redacted payload using the pre-flight inspection gate before confirming submission.</p>
+
+    <h2>4. Optional Cloud AI Processing</h2>
+    <p>
+        FinePrint provides an optional cloud analysis capability powered by Google Gemini and custom Bring-Your-Own-Key (BYOK) endpoints for advanced multi-clause cross-examination. When you activate cloud mode:
+    </p>
+    <ul>
+        <li>Contract snippets are transmitted over encrypted TLS/HTTPS connections solely to fulfill your specific audit request.</li>
+        <li>Your data is not retained on our servers and is not used to train machine learning models.</li>
+        <li>You can switch back to "Offline Deterministic Only" mode at any moment in the AI &amp; Privacy settings.</li>
+    </ul>
+
+    <h2>5. Android Device Permissions</h2>
+    <p>FinePrint requests only the minimum permissions necessary to function:</p>
+    <ul>
+        <li><strong>INTERNET &amp; ACCESS_NETWORK_STATE:</strong> Required only for optional cloud AI analysis or user-configured BYOK endpoints. Unused when running in offline deterministic mode.</li>
+        <li><strong>POST_NOTIFICATIONS:</strong> Used strictly to display local system alarms for contract renewal deadlines, notice periods, and opt-out cutoffs that you explicitly schedule in the app.</li>
+        <li><strong>Camera &amp; Photo Picker:</strong> FinePrint utilizes the secure Android Photo Picker and camera contract capture. It does not request broad file storage permissions (such as <code>READ_EXTERNAL_STORAGE</code> or <code>MANAGE_EXTERNAL_STORAGE</code>).</li>
+    </ul>
+
+    <h2>6. Local Vault Storage &amp; Data Control</h2>
+    <p>
+        Contracts, drafts, triage flags, and deadline reminders are stored in an isolated Room database within your app's private sandbox directory on your Android device. You maintain full ownership:
+    </p>
+    <ul>
+        <li><strong>Export:</strong> Export contracts and redline summaries as PDF, plain text, or standard .ics calendar files.</li>
+        <li><strong>Backup:</strong> Create password-encrypted vault backups to transfer your records between devices.</li>
+        <li><strong>Permanent Deletion:</strong> Deleting a contract from the Vault permanently erases it and its related findings from your device with immediate effect.</li>
+    </ul>
+
+    <h2>7. Compliance with Global Privacy Standards (GDPR &amp; CCPA)</h2>
+    <p>
+        Because FinePrint does not hold centralized user records or personal identifiers, your rights under the General Data Protection Regulation (GDPR) and California Consumer Privacy Act (CCPA) are fully realized directly within the application:
+    </p>
+    <ul>
+        <li><strong>Right to Erasure:</strong> Delete any contract or clear the entire vault with one tap.</li>
+        <li><strong>Right of Access &amp; Portability:</strong> Export your data anytime in open formats (.ics, .pdf, .json).</li>
+        <li><strong>No Sale of Personal Information:</strong> We do not sell, rent, or trade your personal information.</li>
+    </ul>
+
+    <h2>8. Children's Privacy</h2>
+    <p>
+        FinePrint does not knowingly collect or solicit personal information from children under the age of 13. The application is intended for adult consumers, freelancers, tenants, and business professionals reviewing legal agreements.
+    </p>
+
+    <h2>9. Updates to This Privacy Policy</h2>
+    <p>
+        We may update our Privacy Policy from time to time. Any changes will be posted within this document and reflected in future application updates. We encourage you to review this page periodically.
+    </p>
+
+    <h2>10. Contact Us</h2>
+    <p>
+        If you have questions, feedback, or concerns regarding this Privacy Policy or your data privacy while using FinePrint, please contact us at:
+    </p>
+    <div class="card">
+        <strong>FinePrint Privacy Team</strong><br>
+        Email: <a href="mailto:tuyenctbk@gmail.com">tuyenctbk@gmail.com</a>
+    </div>
+
+    <footer>
+        &copy; 2026 FinePrint. All rights reserved. &bull; Designed for transparency, privacy, and user empowerment.
+    </footer>
+</div>
+</body>
+</html>
