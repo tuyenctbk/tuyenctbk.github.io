@@ -42,10 +42,7 @@ class DeveloperPageParser(HTMLParser):
                     "id": app_id,
                     "label": attributes.get("aria-label", "").strip(),
                     "text": [],
-                    "image_alt": "",
                 }
-        elif tag == "img" and self.anchor:
-            self.anchor["image_alt"] = attributes.get("alt", "").strip()
 
     def handle_data(self, data):
         if self.anchor and data.strip():
@@ -54,18 +51,48 @@ class DeveloperPageParser(HTMLParser):
     def handle_endtag(self, tag):
         if tag != "a" or not self.anchor:
             return
-        name = self.anchor["label"] or self.anchor["image_alt"]
+        name = self.anchor["label"]
         if not name and self.anchor["text"]:
             name = self.anchor["text"][0]
         name = " ".join(name.split())
-        if name:
-            self.apps.append((self.anchor["id"], name))
+        if normalize_name(name) == "thumbnail image":
+            name = ""
+        self.apps.append((self.anchor["id"], name))
         self.anchor = None
 
 
-def fetch_developer_apps():
+class AppDetailsParser(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.title = ""
+        self.meta_title = ""
+        self.in_title = False
+
+    def handle_starttag(self, tag, attrs):
+        attributes = dict(attrs)
+        if tag == "meta":
+            key = (
+                attributes.get("property", "")
+                or attributes.get("name", "")
+                or attributes.get("itemprop", "")
+            ).casefold()
+            if key in {"og:title", "name", "application-name"}:
+                self.meta_title = attributes.get("content", "").strip()
+        elif tag == "title":
+            self.in_title = True
+
+    def handle_data(self, data):
+        if self.in_title and data.strip():
+            self.title += data.strip()
+
+    def handle_endtag(self, tag):
+        if tag == "title":
+            self.in_title = False
+
+
+def fetch_html(url):
     request = urllib.request.Request(
-        DEVELOPER_URL,
+        url,
         headers={
             "User-Agent": (
                 "Mozilla/5.0 (compatible; SoloPronoCatalogUpdater/1.0; "
@@ -76,17 +103,38 @@ def fetch_developer_apps():
     try:
         with urllib.request.urlopen(request, timeout=30) as response:
             if response.status != 200:
-                raise RuntimeError(f"Google Play returned HTTP {response.status}")
-            html = response.read().decode("utf-8", errors="replace")
+                raise RuntimeError(f"Google Play returned HTTP {response.status} for {url}")
+            return response.read().decode("utf-8", errors="replace")
     except (urllib.error.URLError, TimeoutError) as error:
-        raise RuntimeError(f"Could not fetch Google Play developer page: {error}") from error
+        raise RuntimeError(f"Could not fetch Google Play page: {error}") from error
 
+
+def fetch_app_title(app_id):
+    url = "https://play.google.com/store/apps/details?" + urllib.parse.urlencode(
+        {"id": app_id, "hl": "en", "gl": "US"}
+    )
+    parser = AppDetailsParser()
+    parser.feed(fetch_html(url))
+    name = parser.meta_title or parser.title
+    name = re.sub(r"\s*[-–]\s*Apps on Google Play\s*$", "", name, flags=re.IGNORECASE)
+    return " ".join(name.split())
+
+
+def fetch_developer_apps(known_ids=()):
     parser = DeveloperPageParser()
-    parser.feed(html)
+    parser.feed(fetch_html(DEVELOPER_URL))
+    known_ids = set(known_ids)
     discovered = {}
     for app_id, name in parser.apps:
+        if app_id in known_ids:
+            continue
+        if not name:
+            name = fetch_app_title(app_id)
+        if not name:
+            raise RuntimeError(f"Could not extract a title for Play Store app {app_id}.")
         discovered[app_id] = name
-    if not discovered:
+
+    if not discovered and not parser.apps:
         raise RuntimeError(
             "No app listings were found; Google Play may have changed its page format."
         )
@@ -101,7 +149,7 @@ def main():
 
         known_ids = {app.get("appId") for app in apps if app.get("appId")}
         known_names = {normalize_name(app["name"]) for app in apps}
-        discovered = fetch_developer_apps()
+        discovered = fetch_developer_apps(known_ids)
         additions = []
 
         for app_id, name in discovered.items():

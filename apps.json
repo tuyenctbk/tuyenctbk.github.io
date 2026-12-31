@@ -100,9 +100,9 @@
     "desc": "Soothing ambient soundscapes to help you rest and focus."
   },
   {
-    "name": "Thumbnail image",
+    "name": "FinePrint Contract Scanner",
     "category": "Utilities",
-    "desc": "A SoloProno app. Open Google Play for details.",
+    "desc": "Review contracts for unfair clauses, predatory fine print, and auto-renewals.",
     "appId": "com.soloprono.fineprint",
     "storeUrl": "https://play.google.com/store/apps/details?id=com.soloprono.fineprint"
   }
