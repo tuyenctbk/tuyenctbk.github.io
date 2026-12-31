@@ -105,5 +105,75 @@
     "desc": "Review contracts for unfair clauses, predatory fine print, and auto-renewals.",
     "appId": "com.soloprono.fineprint",
     "storeUrl": "https://play.google.com/store/apps/details?id=com.soloprono.fineprint"
+  },
+  {
+    "name": "Lumi: Kids Language & Words",
+    "category": "Utilities",
+    "desc": "A SoloProno app. Open Google Play for details.",
+    "appId": "com.soloprono.lumi",
+    "storeUrl": "https://play.google.com/store/apps/details?id=com.soloprono.lumi"
+  },
+  {
+    "name": "ScamCheck: Scam & Phish Alert",
+    "category": "Utilities",
+    "desc": "A SoloProno app. Open Google Play for details.",
+    "appId": "com.soloprono.scamcheck",
+    "storeUrl": "https://play.google.com/store/apps/details?id=com.soloprono.scamcheck"
+  },
+  {
+    "name": "PDFCraft: PDF Reader & Tools",
+    "category": "Utilities",
+    "desc": "A SoloProno app. Open Google Play for details.",
+    "appId": "com.soloprono.pdfcraft",
+    "storeUrl": "https://play.google.com/store/apps/details?id=com.soloprono.pdfcraft"
+  },
+  {
+    "name": "ReceiptVault: Return Tracker",
+    "category": "Utilities",
+    "desc": "A SoloProno app. Open Google Play for details.",
+    "appId": "com.soloprono.receiptvault",
+    "storeUrl": "https://play.google.com/store/apps/details?id=com.soloprono.receiptvault"
+  },
+  {
+    "name": "PureLock: Privacy App Lock",
+    "category": "Utilities",
+    "desc": "A SoloProno app. Open Google Play for details.",
+    "appId": "com.soloprono.purelock",
+    "storeUrl": "https://play.google.com/store/apps/details?id=com.soloprono.purelock"
+  },
+  {
+    "name": "TinySteps: Task & Focus Timer",
+    "category": "Utilities",
+    "desc": "A SoloProno app. Open Google Play for details.",
+    "appId": "com.soloprono.tinysteps",
+    "storeUrl": "https://play.google.com/store/apps/details?id=com.soloprono.tinysteps"
+  },
+  {
+    "name": "FieldTrace: EMF Scanner Map",
+    "category": "Utilities",
+    "desc": "A SoloProno app. Open Google Play for details.",
+    "appId": "com.soloprono.fieldtrace",
+    "storeUrl": "https://play.google.com/store/apps/details?id=com.soloprono.fieldtrace"
+  },
+  {
+    "name": "Astral Ink: Astro & BaZi",
+    "category": "Utilities",
+    "desc": "A SoloProno app. Open Google Play for details.",
+    "appId": "com.soloprono.astralink",
+    "storeUrl": "https://play.google.com/store/apps/details?id=com.soloprono.astralink"
+  },
+  {
+    "name": "Calyx: Cycle & Hormone Sync",
+    "category": "Utilities",
+    "desc": "A SoloProno app. Open Google Play for details.",
+    "appId": "com.soloprono.calyx",
+    "storeUrl": "https://play.google.com/store/apps/details?id=com.soloprono.calyx"
+  },
+  {
+    "name": "Ramble: Voice Notes & Tasks",
+    "category": "Utilities",
+    "desc": "A SoloProno app. Open Google Play for details.",
+    "appId": "com.soloprono.rambleaction",
+    "storeUrl": "https://play.google.com/store/apps/details?id=com.soloprono.rambleaction"
   }
 ]
