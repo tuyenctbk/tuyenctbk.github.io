@@ -140,5 +140,26 @@
     "desc": "Capture voice notes and organize ideas as tasks.",
     "appId": "com.soloprono.rambleaction",
     "storeUrl": "https://play.google.com/store/apps/details?id=com.soloprono.rambleaction"
+  },
+  {
+    "name": "RetroToon TV: Cartoons, No Ads",
+    "category": "Utilities",
+    "desc": "A SoloProno app. Open Google Play for details.",
+    "appId": "com.soloprono.retrotoontv",
+    "storeUrl": "https://play.google.com/store/apps/details?id=com.soloprono.retrotoontv"
+  },
+  {
+    "name": "FlagCraft: Flags & Geography",
+    "category": "Utilities",
+    "desc": "A SoloProno app. Open Google Play for details.",
+    "appId": "com.soloprono.flagcraft",
+    "storeUrl": "https://play.google.com/store/apps/details?id=com.soloprono.flagcraft"
+  },
+  {
+    "name": "P2P Connect - Direct Chat",
+    "category": "Utilities",
+    "desc": "A SoloProno app. Open Google Play for details.",
+    "appId": "com.soloprono.p2p",
+    "storeUrl": "https://play.google.com/store/apps/details?id=com.soloprono.p2p"
   }
 ]
