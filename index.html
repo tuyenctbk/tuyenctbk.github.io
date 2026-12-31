@@ -714,30 +714,6 @@
       color: var(--text);
     }
 
-    /* Toast */
-    .toast {
-      position: fixed;
-      bottom: 24px;
-      left: 50%;
-      transform: translateX(-50%) translateY(16px);
-      background: #1e293b;
-      color: var(--text);
-      border: 1px solid var(--border-strong);
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 500;
-      opacity: 0;
-      pointer-events: none;
-      transition: all 0.25s var(--ease);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
-      z-index: 100;
-    }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
 
     @media (max-width: 880px) {
       .hero-main, .hero-side {
@@ -795,10 +771,10 @@
               Browse Google Play
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
             </a>
-            <button type="button" class="btn btn-secondary" id="copy-email-hero">
+            <a href="mailto:tuyenctbk@gmail.com" class="btn btn-secondary">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
               tuyenctbk@gmail.com
-            </button>
+            </a>
           </div>
         </div>
 
@@ -883,6 +859,7 @@
         </div>
         <div class="btn-row">
           <a href="mailto:tuyenctbk@gmail.com" class="btn btn-primary">Email tuyenctbk@gmail.com</a>
+          <a href="https://www.linkedin.com/in/tuy%C3%AAn-ph%E1%BA%A1m-4114b356/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">LinkedIn</a>
           <a href="https://play.google.com/store/apps/developer?id=SoloProno" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Google Play Store</a>
         </div>
       </div>
@@ -894,12 +871,11 @@
       <div>© <span id="year"></span> SoloProno · Tuyen Pham · Hanoi, Vietnam</div>
       <div class="footer-links">
         <a href="mailto:tuyenctbk@gmail.com">tuyenctbk@gmail.com</a>
+        <a href="https://www.linkedin.com/in/tuy%C3%AAn-ph%E1%BA%A1m-4114b356/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         <a href="https://play.google.com/store/apps/developer?id=SoloProno" target="_blank" rel="noopener noreferrer">Google Play</a>
       </div>
     </div>
   </footer>
-
-  <div class="toast" id="toast">Email copied to clipboard</div>
 
   <script>
     const PLAY_STORE_URL = "https://play.google.com/store/apps/developer?id=SoloProno";
@@ -940,7 +916,6 @@
     const filtersEl = document.getElementById("filters");
     const gridEl = document.getElementById("apps-grid");
     const searchInput = document.getElementById("search-input");
-    const toastEl = document.getElementById("toast");
 
     document.getElementById("year").textContent = new Date().getFullYear();
     document.getElementById("hero-app-count").textContent = `${apps.length} apps published worldwide`;
@@ -1013,17 +988,6 @@
     searchInput.addEventListener("input", (e) => {
       searchQuery = e.target.value;
       renderApps();
-    });
-
-    // Copy email toast
-    let toastTimer;
-    document.getElementById("copy-email-hero").addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText("tuyenctbk@gmail.com");
-      } catch (_) {}
-      toastEl.classList.add("show");
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2200);
     });
 
     buildFilters();
