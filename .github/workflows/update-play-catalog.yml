@@ -1,0 +1,37 @@
+name: Update Google Play app catalog
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-play-catalog
+  cancel-in-progress: false
+
+jobs:
+  update-catalog:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out site
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Discover new Play Store apps
+        run: python3 scripts/update_play_catalog.py
+
+      - name: Publish catalog updates
+        run: |
+          if git diff --quiet -- apps.json; then
+            echo "No new apps found."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add apps.json
+          git commit -m "Update Google Play app catalog"
+          git push origin HEAD:main

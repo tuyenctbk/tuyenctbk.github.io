@@ -887,29 +887,7 @@
       "Lifestyle": { cls: "cat-lifestyle", icon: "✦" }
     };
 
-    const apps = [
-      { name: "Lumi: Learn Languages & Play", category: "Family & Kids", desc: "Playful language learning experience designed for young children." },
-      { name: "PDFCraft: Read & PDF Tools", category: "Utilities", desc: "Fast, on-device PDF reader and essential document utilities." },
-      { name: "Menu Lens: Menu Translator", category: "Utilities", desc: "Point and translate restaurant menus quickly while traveling." },
-      { name: "ReceiptVault: Save Receipts", category: "Utilities", desc: "Organize and store receipts securely for easy tracking." },
-      { name: "Happy Dances: Toddler Ballet", category: "Family & Kids", desc: "Fun movement and ballet activities for toddlers." },
-      { name: "OpenKitchen: Recipe Cook Mode", category: "Lifestyle", desc: "Distraction-free step-by-step cooking mode for recipes." },
-      { name: "PureLock: App Lock", category: "Utilities", desc: "Simple privacy app lock to keep your personal apps protected." },
-      { name: "QuakeCast: Earthquake Tracker", category: "Utilities", desc: "Real-time earthquake alerts and seismic activity monitoring." },
-      { name: "System Doctor TV: Diagnostics", category: "TV & Media", desc: "Hardware diagnostics and health tools built for Android TV." },
-      { name: "DailyCurator: Masterpiece Art", category: "TV & Media", desc: "Turn your screen into a gallery of classic masterpiece art." },
-      { name: "RetroToon TV: Classic Cartoons", category: "TV & Media", desc: "Curated classic cartoon entertainment for the big screen." },
-      { name: "Brainy Arcade", category: "Family & Kids", desc: "Engaging casual games and brain-teasers." },
-      { name: "FieldTrace: EMF Scanner", category: "Utilities", desc: "Measure and visualize electromagnetic fields around you." },
-      { name: "Astral Ink: Bazi Astrology", category: "Lifestyle", desc: "Explore Bazi astrology insights and chart readings." },
-      { name: "LeafCoach: Plant Care & Light", category: "Lifestyle", desc: "Plant care companion with built-in light measurement." },
-      { name: "Calyx: Cycle Tracker", category: "Lifestyle", desc: "Private, straightforward menstrual cycle tracking." },
-      { name: "NeoTune: Radio & Podcasts", category: "TV & Media", desc: "Stream radio stations and podcasts in a clean interface." },
-      { name: "P2P Connect - Local Chat", category: "Utilities", desc: "Direct local peer-to-peer messaging without cloud servers." },
-      { name: "ScopeCraft: Project Quotes", category: "Utilities", desc: "Create clear, structured construction and project estimates." },
-      { name: "SoundSlumber - Sleep Sounds", category: "Lifestyle", desc: "Soothing ambient soundscapes to help you rest and focus." }
-    ];
-
+    let apps = [];
     let activeFilter = "all";
     let searchQuery = "";
 
@@ -918,7 +896,17 @@
     const searchInput = document.getElementById("search-input");
 
     document.getElementById("year").textContent = new Date().getFullYear();
-    document.getElementById("hero-app-count").textContent = `${apps.length} apps published worldwide`;
+    const appCountEl = document.getElementById("hero-app-count");
+
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        "\"": "&quot;",
+        "'": "&#39;"
+      })[character]);
+    }
 
     function buildFilters() {
       const counts = { all: apps.length };
@@ -927,7 +915,7 @@
       const categories = ["all", ...Object.keys(CATEGORY_META)];
       filtersEl.innerHTML = categories.map(cat => `
         <button class="filter-btn ${cat === activeFilter ? "active" : ""}" data-filter="${cat}">
-          ${cat === "all" ? "All" : cat}
+          ${cat === "all" ? "All" : escapeHtml(cat)}
           <span class="count">${counts[cat] || 0}</span>
         </button>
       `).join("");
@@ -951,7 +939,7 @@
       });
 
       if (!filtered.length) {
-        gridEl.innerHTML = `<div class="empty-state">No apps match "<strong>${searchQuery}</strong>". Try another keyword or category.</div>`;
+        gridEl.innerHTML = `<div class="empty-state">No apps match "<strong>${escapeHtml(searchQuery)}</strong>". Try another keyword or category.</div>`;
         return;
       }
 
@@ -961,12 +949,12 @@
           <article class="app-card spotlight" style="animation-delay:${Math.min(idx * 25, 250)}ms">
             <div>
               <div class="app-card-top">
-                <span class="app-cat ${meta.cls}">${meta.icon} ${app.category}</span>
+                <span class="app-cat ${meta.cls}">${meta.icon} ${escapeHtml(app.category)}</span>
               </div>
-              <h3 class="app-title">${app.name}</h3>
-              <p class="app-desc">${app.desc}</p>
+              <h3 class="app-title">${escapeHtml(app.name)}</h3>
+              <p class="app-desc">${escapeHtml(app.desc)}</p>
             </div>
-            <a href="${PLAY_STORE_URL}" target="_blank" rel="noopener noreferrer" class="app-link">
+            <a href="${escapeHtml(app.storeUrl || PLAY_STORE_URL)}" target="_blank" rel="noopener noreferrer" class="app-link">
               View on Google Play
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
             </a>
@@ -990,8 +978,29 @@
       renderApps();
     });
 
-    buildFilters();
-    renderApps();
+    async function loadApps() {
+      gridEl.innerHTML = '<div class="empty-state">Loading apps…</div>';
+      try {
+        const response = await fetch("./apps.json", { cache: "no-cache" });
+        if (!response.ok) {
+          throw new Error(`Catalog request failed with HTTP ${response.status}`);
+        }
+        const catalog = await response.json();
+        if (!Array.isArray(catalog)) {
+          throw new Error("The app catalog is not a JSON array.");
+        }
+        apps = catalog;
+        appCountEl.textContent = `${apps.length} apps published worldwide`;
+        buildFilters();
+        renderApps();
+      } catch (error) {
+        console.error("Could not load the app catalog.", error);
+        filtersEl.innerHTML = "";
+        gridEl.innerHTML = '<div class="empty-state">The app catalog could not be loaded. Please try again later.</div>';
+      }
+    }
+
+    loadApps();
   </script>
 </body>
 </html>
