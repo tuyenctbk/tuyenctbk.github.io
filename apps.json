@@ -2,12 +2,16 @@
   {
     "name": "Lumi: Learn Languages & Play",
     "category": "Family & Kids",
-    "desc": "Playful language learning experience designed for young children."
+    "desc": "Playful language learning experience designed for young children.",
+    "appId": "com.soloprono.lumi",
+    "storeUrl": "https://play.google.com/store/apps/details?id=com.soloprono.lumi"
   },
   {
     "name": "PDFCraft: Read & PDF Tools",
     "category": "Utilities",
-    "desc": "Fast, on-device PDF reader and essential document utilities."
+    "desc": "Fast, on-device PDF reader and essential document utilities.",
+    "appId": "com.soloprono.pdfcraft",
+    "storeUrl": "https://play.google.com/store/apps/details?id=com.soloprono.pdfcraft"
   },
   {
     "name": "Menu Lens: Menu Translator",
@@ -17,7 +21,9 @@
   {
     "name": "ReceiptVault: Save Receipts",
     "category": "Utilities",
-    "desc": "Organize and store receipts securely for easy tracking."
+    "desc": "Organize and store receipts securely for easy tracking.",
+    "appId": "com.soloprono.receiptvault",
+    "storeUrl": "https://play.google.com/store/apps/details?id=com.soloprono.receiptvault"
   },
   {
     "name": "Happy Dances: Toddler Ballet",
@@ -32,7 +38,9 @@
   {
     "name": "PureLock: App Lock",
     "category": "Utilities",
-    "desc": "Simple privacy app lock to keep your personal apps protected."
+    "desc": "Simple privacy app lock to keep your personal apps protected.",
+    "appId": "com.soloprono.purelock",
+    "storeUrl": "https://play.google.com/store/apps/details?id=com.soloprono.purelock"
   },
   {
     "name": "QuakeCast: Earthquake Tracker",
@@ -62,12 +70,16 @@
   {
     "name": "FieldTrace: EMF Scanner",
     "category": "Utilities",
-    "desc": "Measure and visualize electromagnetic fields around you."
+    "desc": "Measure and visualize electromagnetic fields around you.",
+    "appId": "com.soloprono.fieldtrace",
+    "storeUrl": "https://play.google.com/store/apps/details?id=com.soloprono.fieldtrace"
   },
   {
     "name": "Astral Ink: Bazi Astrology",
     "category": "Lifestyle",
-    "desc": "Explore Bazi astrology insights and chart readings."
+    "desc": "Explore Bazi astrology insights and chart readings.",
+    "appId": "com.soloprono.astralink",
+    "storeUrl": "https://play.google.com/store/apps/details?id=com.soloprono.astralink"
   },
   {
     "name": "LeafCoach: Plant Care & Light",
@@ -77,7 +89,9 @@
   {
     "name": "Calyx: Cycle Tracker",
     "category": "Lifestyle",
-    "desc": "Private, straightforward menstrual cycle tracking."
+    "desc": "Private, straightforward menstrual cycle tracking.",
+    "appId": "com.soloprono.calyx",
+    "storeUrl": "https://play.google.com/store/apps/details?id=com.soloprono.calyx"
   },
   {
     "name": "NeoTune: Radio & Podcasts",
@@ -107,72 +121,23 @@
     "storeUrl": "https://play.google.com/store/apps/details?id=com.soloprono.fineprint"
   },
   {
-    "name": "Lumi: Kids Language & Words",
-    "category": "Utilities",
-    "desc": "A SoloProno app. Open Google Play for details.",
-    "appId": "com.soloprono.lumi",
-    "storeUrl": "https://play.google.com/store/apps/details?id=com.soloprono.lumi"
-  },
-  {
     "name": "ScamCheck: Scam & Phish Alert",
     "category": "Utilities",
-    "desc": "A SoloProno app. Open Google Play for details.",
+    "desc": "Check suspicious links and messages for scam and phishing risks.",
     "appId": "com.soloprono.scamcheck",
     "storeUrl": "https://play.google.com/store/apps/details?id=com.soloprono.scamcheck"
   },
   {
-    "name": "PDFCraft: PDF Reader & Tools",
-    "category": "Utilities",
-    "desc": "A SoloProno app. Open Google Play for details.",
-    "appId": "com.soloprono.pdfcraft",
-    "storeUrl": "https://play.google.com/store/apps/details?id=com.soloprono.pdfcraft"
-  },
-  {
-    "name": "ReceiptVault: Return Tracker",
-    "category": "Utilities",
-    "desc": "A SoloProno app. Open Google Play for details.",
-    "appId": "com.soloprono.receiptvault",
-    "storeUrl": "https://play.google.com/store/apps/details?id=com.soloprono.receiptvault"
-  },
-  {
-    "name": "PureLock: Privacy App Lock",
-    "category": "Utilities",
-    "desc": "A SoloProno app. Open Google Play for details.",
-    "appId": "com.soloprono.purelock",
-    "storeUrl": "https://play.google.com/store/apps/details?id=com.soloprono.purelock"
-  },
-  {
     "name": "TinySteps: Task & Focus Timer",
     "category": "Utilities",
-    "desc": "A SoloProno app. Open Google Play for details.",
+    "desc": "A focused timer to help organize tasks and maintain daily routines.",
     "appId": "com.soloprono.tinysteps",
     "storeUrl": "https://play.google.com/store/apps/details?id=com.soloprono.tinysteps"
   },
   {
-    "name": "FieldTrace: EMF Scanner Map",
-    "category": "Utilities",
-    "desc": "A SoloProno app. Open Google Play for details.",
-    "appId": "com.soloprono.fieldtrace",
-    "storeUrl": "https://play.google.com/store/apps/details?id=com.soloprono.fieldtrace"
-  },
-  {
-    "name": "Astral Ink: Astro & BaZi",
-    "category": "Utilities",
-    "desc": "A SoloProno app. Open Google Play for details.",
-    "appId": "com.soloprono.astralink",
-    "storeUrl": "https://play.google.com/store/apps/details?id=com.soloprono.astralink"
-  },
-  {
-    "name": "Calyx: Cycle & Hormone Sync",
-    "category": "Utilities",
-    "desc": "A SoloProno app. Open Google Play for details.",
-    "appId": "com.soloprono.calyx",
-    "storeUrl": "https://play.google.com/store/apps/details?id=com.soloprono.calyx"
-  },
-  {
     "name": "Ramble: Voice Notes & Tasks",
     "category": "Utilities",
-    "desc": "A SoloProno app. Open Google Play for details.",
+    "desc": "Capture voice notes and organize ideas as tasks.",
     "appId": "com.soloprono.rambleaction",
     "storeUrl": "https://play.google.com/store/apps/details?id=com.soloprono.rambleaction"
   }
