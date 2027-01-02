@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VoltStop Privacy Policy</title>
+  <style>
+    :root {
+      --bg: #0f1e29;
+      --surface: #162938;
+      --card: #1d3446;
+      --text: #eef4f8;
+      --muted: #b0c4d4;
+      --accent: #38bdf8;
+      --accent-2: #34d399;
+      --border: #2a4559;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background: linear-gradient(180deg, var(--bg) 0%, #0b161e 100%);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .wrap {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 40px 20px 64px;
+    }
+    header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px 28px 24px;
+      margin-bottom: 24px;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(52, 211, 153, 0.14);
+      color: var(--accent-2);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 2rem;
+      line-height: 1.2;
+      color: #ffffff;
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin: 0;
+    }
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px 24px;
+      margin-bottom: 16px;
+    }
+    h2 {
+      margin: 0 0 10px;
+      font-size: 1.22rem;
+      color: var(--accent);
+    }
+    p, li {
+      color: var(--text);
+      font-size: 0.97rem;
+    }
+    ul {
+      padding-left: 20px;
+      margin: 8px 0 0;
+    }
+    li { margin-bottom: 6px; }
+    code {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1px 6px;
+      font-size: 0.88em;
+      color: #dbeafe;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 0.92rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      color: var(--muted);
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.03);
+    }
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    a:hover { text-decoration: underline; }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-top: 28px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <span class="badge">Zero Ads · Local-Only Data · No Account Required</span>
+      <h1>VoltStop Privacy Policy</h1>
+      <p class="meta">
+        Package: <code>com.soloprono.voltstop</code> &nbsp;|&nbsp;
+        Effective date: January 2, 2027 &nbsp;|&nbsp;
+        Developer: SoloProno
+      </p>
+    </header>
+
+    <section>
+      <h2>1. Overview</h2>
+      <p>
+        VoltStop is an EV charging station and walkable amenity finder for Android phones, tablets, and Android Auto.
+        We built VoltStop to respect your privacy by default: there are <strong>no ads</strong>, <strong>no analytics or tracking SDKs</strong>,
+        <strong>no user accounts</strong>, and <strong>no developer-operated backend servers</strong> collecting your personal data.
+      </p>
+    </section>
+
+    <section>
+      <h2>2. Data Stored Locally on Your Device</h2>
+      <p>
+        Everything you enter or save in VoltStop stays strictly on your device in local app storage
+        (Room database, DataStore, and SharedPreferences):
+      </p>
+      <ul>
+        <li>Saved charging stops, favorite tags, reliability check-ins, restroom door codes, and private notes</li>
+        <li>Your EV Garage profiles (plug types, battery size, range, charging speed, home/work and network tariffs)</li>
+        <li>Charging Logbook session entries (energy added, duration, cost estimates, optional notes)</li>
+        <li>Saved road-trip corridors, swapped stops, and offline cached station/amenity data</li>
+        <li>App preferences (units, theme, map style, optional personal Open Charge Map API key or HTTPS proxy URL)</li>
+        <li>Local-only counters for polite In-App Review and optional Tip Jar prompt cooldowns</li>
+      </ul>
+      <p>
+        Optional JSON backups and CSV logbook exports are created only when you tap export and saved directly to a location you choose via Android’s Storage Access Framework.
+      </p>
+    </section>
+
+    <section>
+      <h2>3. Permissions Used</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Permission</th>
+            <th>Purpose</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>ACCESS_FINE_LOCATION</code><br /><code>ACCESS_COARSE_LOCATION</code></td>
+            <td>Used <strong>only while the app is open</strong> (foreground) on phone or Android Auto to center the map and query nearby chargers and walkable amenities. VoltStop never requests background location and never builds a location history on external servers.</td>
+          </tr>
+          <tr>
+            <td><code>INTERNET</code><br /><code>ACCESS_NETWORK_STATE</code></td>
+            <td>Used to fetch public charger listings, walkable amenities, geocoding, weather/elevation adjustments, and map tiles, and to connect with Google Play services (optional Tip Jar, In-App Updates, In-App Review).</td>
+          </tr>
+          <tr>
+            <td><code>androidx.car.app.MAP_TEMPLATES</code></td>
+            <td>Required by Android for Cars App Library to display nearby EV stations and saved stops on Android Auto.</td>
+          </tr>
+          <tr>
+            <td><code>POST_NOTIFICATIONS</code></td>
+            <td>Optional on Android 13+. Requested only if you start a pit-stop charge timer so you can receive an alert when your charging target is reached.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>4. Third-Party Open Data Services</h2>
+      <p>
+        When you search or browse, your device sends standard HTTPS requests directly to open data services containing only the search text or map coordinates/bounding box needed to return results:
+      </p>
+      <ul>
+        <li><strong>Open Charge Map</strong> (optional public EV charger registry, or your own key if configured in Settings)</li>
+        <li><strong>OpenStreetMap Overpass API</strong> (walkable cafés, restrooms, food, markets, and fallback EV chargers)</li>
+        <li><strong>OpenStreetMap Nominatim</strong> (city, highway, and destination search geocoding)</li>
+        <li><strong>CARTO / OpenStreetMap Tile Servers</strong> (map tiles rendered visually on screen)</li>
+        <li><strong>OSRM (Open Source Routing Machine)</strong> (highway road-trip corridor routing geometry and drive duration)</li>
+        <li><strong>Open-Meteo</strong> (keyless route weather and elevation climb data when you request road-trip adjustments)</li>
+      </ul>
+      <p>
+        Each provider processes requests under its own privacy policy. VoltStop does not attach your name, email, or advertising ID to these requests.
+      </p>
+    </section>
+
+    <section>
+      <h2>5. Google Play Services</h2>
+      <p>
+        VoltStop integrates official Google Play libraries only for platform functionality:
+      </p>
+      <ul>
+        <li><strong>Google Play Billing</strong> (optional consumable Tip Jar): Tips are completely optional, unlock no extra features, and are processed securely by Google Play. VoltStop never receives or stores your payment card details.</li>
+        <li><strong>Google Play In-App Updates</strong>: Checks whether a newer release is available on Google Play and helps you install it.</li>
+        <li><strong>Google Play In-App Review</strong>: Displays Google Play’s native review sheet occasionally after meaningful use without review gating or incentives.</li>
+      </ul>
+      <p>
+        Please review Google’s privacy policy at <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">policies.google.com/privacy</a> for details on how Google Play processes these interactions.
+      </p>
+    </section>
+
+    <section>
+      <h2>6. Data Sharing &amp; Deletion</h2>
+      <p>
+        We do not sell, rent, or share your personal information with advertisers, data brokers, or third parties.
+        Sharing happens solely when you explicitly tap a Share button to open Android’s native Sharesheet.
+      </p>
+      <p>
+        You remain in full control of your local data. You can clear cached station data inside Settings, delete individual logbook entries or saved stops at any time, or remove all app data by clearing storage in Android Settings or uninstalling VoltStop.
+      </p>
+    </section>
+
+    <section>
+      <h2>7. Children’s Privacy</h2>
+      <p>
+        VoltStop is intended for drivers and does not knowingly collect personal information from children under 13 (or the minimum age required in your jurisdiction).
+      </p>
+    </section>
+
+    <section>
+      <h2>8. Changes to This Policy</h2>
+      <p>
+        We may update this Privacy Policy as features evolve. Material changes will be reflected by updating the effective date at the top of this document.
+      </p>
+    </section>
+
+    <section>
+      <h2>9. Contact</h2>
+      <p>
+        If you have questions or requests regarding this Privacy Policy, please contact:<br />
+        <strong>SoloProno</strong> &mdash; <a href="mailto:tuyenctbk@gmail.com">tuyenctbk@gmail.com</a>
+      </p>
+    </section>
+
+    <footer>
+      &copy; 2027 SoloProno · VoltStop · Zero Ads · Privacy-First EV Utility
+    </footer>
+  </div>
+</body>
+</html>

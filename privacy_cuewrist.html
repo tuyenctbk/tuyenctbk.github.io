@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — StageTap</title>
+  <style>
+    :root {
+      color-scheme: dark light;
+      --bg: #0D182E;
+      --card: #13223D;
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+      --accent: #F5A623;
+      --border: #243B61;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #F8FAFC;
+        --card: #FFFFFF;
+        --text: #0F172A;
+        --muted: #475569;
+        --accent: #B45309;
+        --border: #E2E8F0;
+      }
+    }
+    body {
+      margin: 0;
+      padding: 24px 16px 48px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.65;
+    }
+    main {
+      max-width: 780px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 24px;
+    }
+    h1 { margin: 0 0 8px; font-size: 1.9rem; }
+    h2 { margin-top: 26px; font-size: 1.2rem; color: var(--accent); }
+    p, li { color: var(--text); }
+    .meta { color: var(--muted); font-size: 0.92rem; margin-bottom: 20px; }
+    ul { padding-left: 20px; }
+    footer { margin-top: 28px; color: var(--muted); font-size: 0.85rem; }
+    a { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Privacy Policy for StageTap</h1>
+    <p class="meta">Effective date: January 2, 2027 · Package: <code>com.soloprono.stagetap</code> · Developer: SoloProno</p>
+
+    <p>StageTap is a local-first, ad-free Android presentation slide remote, haptic pacing timer, and speaker cue application. We do not operate tracking servers, do not require an account, and do not sell or share personal data with advertisers or data brokers.</p>
+
+    <h2>1. Data Stored Locally on Your Device</h2>
+    <p>All user-authored content and settings are stored strictly on your device using Android DataStore and SharedPreferences:</p>
+    <ul>
+      <li>Presentation decks, slide cues, section headers, speaker tags, Q&amp;A notes, and rehearsal run timings.</li>
+      <li>App preferences such as Bluetooth presentation profiles, timer defaults, stage themes, haptic intensity, and click guard settings.</li>
+      <li>Local-only engagement counters (launch count, install timestamp, completed action count, and dismissal flags) used exclusively to enforce polite rate limits for Google Play In-App Review and optional Tip Jar prompts.</li>
+      <li>If you voluntarily opt into the optional Bring-Your-Own-Key (BYOK) AI Condenser, your API key is encrypted locally using the Android Keystore and never transmitted to the developer.</li>
+    </ul>
+
+    <h2>2. Device Permissions Used</h2>
+    <ul>
+      <li><strong>Bluetooth (BLUETOOTH_CONNECT, BLUETOOTH_ADVERTISE, legacy BLUETOOTH / BLUETOOTH_ADMIN):</strong> Used strictly to connect your phone as a standard Bluetooth HID keyboard and trackpad to your paired laptop or tablet.</li>
+      <li><strong>Vibration (VIBRATE):</strong> Provides silent haptic pacing checkpoints and slide confirmation nudges.</li>
+      <li><strong>Foreground Service &amp; Notifications (FOREGROUND_SERVICE, FOREGROUND_SERVICE_CONNECTED_DEVICE, POST_NOTIFICATIONS):</strong> Keeps the Bluetooth HID connection reliable during live talks with optional Prev/Next notification controls.</li>
+      <li><strong>Internet (INTERNET):</strong> Not used by core remote, deck, timer, offline condenser, or offline audio dry-run features. Used solely when you explicitly opt into BYOK AI Cue Condensing or by Google Play services for optional In-App Updates, In-App Reviews, and Google Play Billing tips.</li>
+    </ul>
+
+    <h2>3. Optional Third-Party Services</h2>
+    <ul>
+      <li><strong>Google Play Services (In-App Updates, In-App Review, Play Billing):</strong> Handled directly by Google Play under the <a href="https://policies.google.com/privacy" rel="noopener">Google Privacy Policy</a>. All optional tips are consumable one-time purchases processed exclusively by Google Play Billing and unlock no gated features.</li>
+      <li><strong>Optional BYOK AI Providers:</strong> If you explicitly enable BYOK mode and enter your own API key (e.g., Gemini, OpenAI, or a custom endpoint such as local Ollama), your script text is sent directly from your device to the endpoint you choose under that provider's privacy terms. You can delete your stored key anytime inside the app.</li>
+    </ul>
+
+    <h2>4. Data Retention, Export, and Deletion</h2>
+    <p>You can export, back up, edit, or delete your decks and rehearsal history at any time inside StageTap. Uninstalling the app removes all locally stored data from your device (subject to Android Auto Backup settings managed by your device).</p>
+
+    <h2>5. Children's Privacy</h2>
+    <p>StageTap does not knowingly collect personal information from children under 13.</p>
+
+    <h2>6. Changes to This Policy</h2>
+    <p>We may update this Privacy Policy as features evolve. Any updates will be reflected by the effective date above.</p>
+
+    <h2>7. Contact</h2>
+    <p>Questions about this Privacy Policy can be directed to <a href="mailto:tuyenctbk@gmail.com">tuyenctbk@gmail.com</a>.</p>
+
+    <footer>&copy; 2027 SoloProno · StageTap</footer>
+  </main>
+</body>
+</html>
