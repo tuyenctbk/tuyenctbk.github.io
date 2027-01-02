@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — FlowFit TV</title>
+  <style>
+    :root {
+      --bg: #050507;
+      --surface: #111319;
+      --border: #232735;
+      --text: #f8fafc;
+      --muted: #a1aab8;
+      --coral: #ff6b4a;
+      --teal: #00d4aa;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.68;
+      padding: 32px 16px 64px;
+    }
+    main {
+      max-width: 820px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 36px 32px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(0, 212, 170, 0.14);
+      border: 1px solid rgba(0, 212, 170, 0.38);
+      color: var(--teal);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+    h1 {
+      margin: 14px 0 6px;
+      font-size: 2rem;
+      line-height: 1.2;
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 28px;
+    }
+    h2 {
+      margin-top: 28px;
+      margin-bottom: 10px;
+      font-size: 1.2rem;
+      color: #ffffff;
+      border-left: 3px solid var(--coral);
+      padding-left: 12px;
+    }
+    p, li {
+      color: #d7deea;
+      font-size: 0.98rem;
+    }
+    ul {
+      padding-left: 20px;
+    }
+    li + li {
+      margin-top: 6px;
+    }
+    .callout {
+      margin: 22px 0;
+      padding: 16px 18px;
+      border-radius: 14px;
+      background: rgba(255, 107, 74, 0.08);
+      border: 1px solid rgba(255, 107, 74, 0.28);
+    }
+    a { color: var(--teal); }
+    code {
+      background: rgba(255, 255, 255, 0.06);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 0.9em;
+    }
+    @media (max-width: 600px) {
+      main { padding: 24px 18px; border-radius: 14px; }
+      h1 { font-size: 1.6rem; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <span class="badge">Offline-First &bull; Zero Ads &bull; Zero Tracking</span>
+    <h1>Privacy Policy for FlowFit TV</h1>
+    <p class="meta">
+      <strong>Package:</strong> com.soloprono.flowfit &nbsp;|&nbsp;
+      <strong>Version:</strong> 1.3 &nbsp;|&nbsp;
+      <strong>Effective Date:</strong> January 1, 2027 &nbsp;|&nbsp;
+      <strong>Developer Contact:</strong> <a href="mailto:tuyenctbk@gmail.com">tuyenctbk@gmail.com</a>
+    </p>
+
+    <div class="callout">
+      <strong>Short Summary:</strong> FlowFit TV works 100% offline on your Android TV, phone, or tablet.
+      We do not collect, sell, share, or upload your personal data, workout logs, or usage analytics. The app contains
+      <strong>no advertisements</strong>, <strong>no analytics or crash-tracking SDKs</strong>, and <strong>no user accounts</strong>.
+    </div>
+
+    <h2>1. Data Stored Locally on Your Device</h2>
+    <p>
+      All workout data created in FlowFit TV stays strictly on your device inside local Android storage
+      (Room SQLite database and Jetpack DataStore):
+    </p>
+    <ul>
+      <li><strong>Household Profiles:</strong> Up to 4 optional local profile names and accent colors.</li>
+      <li><strong>Workout History &amp; Analytics:</strong> Completed routines, manual activity logs, effort ratings, personal notes, custom routines, timer presets, monthly calendar heatmap history, and Year-in-Review / all-time stats computed exclusively on your device.</li>
+      <li><strong>Preferences &amp; Guardrails:</strong> Audio/voice cues, selectable countdown tone style, haptic cue toggle, dim mode, OLED pixel shift, Quiet/Knee-Safe/Standing-Only guardrails, banned exercise selections, optional daily reminder schedule, and local last-backup timestamp.</li>
+    </ul>
+    <p>
+      You can export your history and custom routines locally as JSON or CSV files at any time, or permanently erase profile history or reset preferences from <em>Settings</em>.
+    </p>
+
+    <h2>2. Zero Ads &amp; Advertising ID Removal</h2>
+    <p>
+      FlowFit TV displays zero advertisements and integrates no ad networks. The Android manifest explicitly removes
+      <code>com.google.android.gms.permission.AD_ID</code> so no Advertising ID is accessed or collected.
+    </p>
+
+    <h2>3. Permissions Used &amp; Why</h2>
+    <ul>
+      <li><strong><code>INTERNET</code> (Optional Features Only):</strong> Not required for core workouts, timers, breathing sessions, or progress tracking. Used strictly if you enable the optional local Wi-Fi QR Phone Remote server on your home network, configure your own external AI key (BYOK), check for Google Play updates/reviews, or send an optional Tip Jar contribution through Google Play Billing.</li>
+      <li><strong><code>VIBRATE</code> (Optional Handheld Haptics):</strong> Used only on phones and tablets to deliver gentle phase-transition haptic cues when enabled in Settings.</li>
+      <li><strong><code>POST_NOTIFICATIONS</code> (Optional Daily Reminders):</strong> Requested only if you explicitly enable the optional local daily workout reminder in Settings. Notifications are scheduled entirely on-device without push servers.</li>
+      <li><strong><code>RECEIVE_BOOT_COMPLETED</code> (Reminder Persistence):</strong> Used solely to restore your locally scheduled daily workout reminder after your device restarts, if you have reminders turned on.</li>
+    </ul>
+
+    <h2>4. Optional Google Play Services (Tip Jar, Updates &amp; Reviews)</h2>
+    <ul>
+      <li><strong>Optional Tip Jar (Google Play Billing):</strong> FlowFit TV is free and ad-free with zero locked features. If you voluntarily choose to send a one-time tip in Settings, the transaction is processed securely by Google Play Billing. FlowFit TV never accesses, receives, or stores your payment card details, billing address, or Google account credentials; it stores only a local flag on your device so optional tip prompts are permanently silenced afterward.</li>
+      <li><strong>Google Play In-App Updates &amp; In-App Review:</strong> FlowFit TV uses official Google Play APIs to optionally check for app updates and show the native Google Play review sheet. Any service interactions are governed by <a href="https://policies.google.com/privacy" rel="noopener noreferrer">Google's Privacy Policy</a>.</li>
+    </ul>
+
+    <h2>5. Optional Phone QR Companion (Local Wi-Fi Only)</h2>
+    <p>
+      When you start the optional Phone QR Remote in FlowFit TV, a lightweight local web server runs solely over your home Wi-Fi network so your phone can send playback commands (Play/Pause, Skip, +15s Rest, Dim) or import/export backup JSON directly between your devices. No traffic leaves your local network.
+    </p>
+
+    <h2>6. Optional Own API Key (BYOK) &amp; Encryption</h2>
+    <p>
+      FlowFit TV includes an offline Smart Mix routine builder by default. If you optionally choose to enter your own third-party AI API key (BYOK) in Settings, that key is encrypted locally using Android Keystore (AES-256-GCM) and transmitted only directly to the AI provider endpoint when you explicitly request AI routine generation. You may hide all BYOK options via <em>Offline Only (Hide BYOK)</em> or delete your saved key at any time.
+    </p>
+
+    <h2>7. Sharing Features (FF1 Codes, Recap Cards &amp; Monthly Reports)</h2>
+    <p>
+      When you share a routine as an <code>FF1:</code> text code, copy a Monthly Report summary, or share a Workout Recap PNG card via Android's FileProvider and system sharesheet, the content is sent solely to the destination app or clipboard you choose.
+    </p>
+
+    <h2>8. Children's Privacy</h2>
+    <p>
+      Because FlowFit TV operates offline with no accounts, ads, analytics, or external servers, we do not knowingly collect any personal information from anyone, including children under 13.
+    </p>
+
+    <h2>9. Changes &amp; Contact</h2>
+    <p>
+      Updates to this Privacy Policy will be posted with a revised effective date. If you have any questions about FlowFit TV or privacy practices, please contact:
+      <a href="mailto:tuyenctbk@gmail.com">tuyenctbk@gmail.com</a>.
+    </p>
+  </main>
+</body>
+</html>
