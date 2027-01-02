@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SignDeck Privacy Policy</title>
+  <style>
+    :root {
+      --bg: #0c0e14;
+      --surface: #151b26;
+      --border: #253042;
+      --text: #eef2f7;
+      --muted: #9fb0c7;
+      --accent: #f59e0b;
+      --accent-soft: rgba(245, 158, 11, 0.14);
+      --green: #10b981;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 32px 16px 64px;
+    }
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px 28px;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 30px;
+      line-height: 1.2;
+    }
+    .subtitle {
+      margin: 0 0 24px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+    h2 {
+      margin: 28px 0 10px;
+      font-size: 19px;
+      color: #ffffff;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+    }
+    p, li {
+      color: #d6deea;
+      font-size: 15px;
+    }
+    ul {
+      padding-left: 20px;
+      margin: 8px 0 16px;
+    }
+    li { margin-bottom: 8px; }
+    code {
+      background: rgba(255, 255, 255, 0.07);
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 13px;
+      color: #fcd34d;
+    }
+    a {
+      color: var(--accent);
+    }
+    .summary-box {
+      background: rgba(16, 185, 129, 0.06);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--green);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin: 18px 0 24px;
+    }
+    .footer {
+      margin-top: 32px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <div class="badge">Privacy Policy</div>
+    <h1>SignDeck Privacy Policy</h1>
+    <p class="subtitle">
+      Package: <code>com.soloprono.signdeck</code> &middot; Effective Date: January 1, 2027
+    </p>
+
+    <div class="summary-box">
+      <strong>Summary:</strong> SignDeck is an offline-first digital signage, menu board, and pickup queue display app for Android and Android TV. Your menus, media, schedules, snapshots, and guest feedback stay on your device. SignDeck contains no advertising SDKs, no analytics trackers, and sends no user data to developer servers.
+    </div>
+
+    <h2>1. Information Stored Locally on Your Device</h2>
+    <p>SignDeck stores operational content strictly on your Android device or Android TV inside app-private storage, Room database, and Jetpack DataStore (<code>signdeck_prefs</code>):</p>
+    <ul>
+      <li><strong>Signage Content &amp; Media:</strong> Menu board titles, items, multi-size S/M/L prices, calorie and allergen notes, artisan textures, slide playlists, shop name, logos, dish thumbnails, images, and videos you import.</li>
+      <li><strong>Schedules, Presets &amp; Display Preferences:</strong> Day-part schedules, holiday overrides, one-tap rush presets, screen rotation, OLED burn-in protection, evening dimming, quiet hours, and optional 4-digit kiosk PIN.</li>
+      <li><strong>Pickup Queue, Guest Feedback &amp; Operational Metrics:</strong> Station-prefixed order numbers you call, on-device Text-to-Speech voice settings, wait-time badges, local 1-tap guest feedback ratings/notes submitted over your shop Wi-Fi, weekly uptime and queue summary stats, rolling restore snapshots, and a local activity audit log.</li>
+      <li><strong>Optional AI Configuration:</strong> If you choose to enter a third-party API key (BYOK) or local LAN AI URL, those settings are saved locally on your device.</li>
+    </ul>
+
+    <h2>2. No Advertising, Analytics, or Developer Cloud Collection</h2>
+    <ul>
+      <li>SignDeck does <strong>not</strong> include advertising SDKs, behavioral tracking, third-party analytics libraries, or remote crash telemetry.</li>
+      <li>The Google Play Advertising ID permission (<code>com.google.android.gms.permission.AD_ID</code>) is explicitly removed from the application manifest.</li>
+      <li>The developer does not operate any cloud database or backend servers that receive your menus, photos, guest feedback, or usage history.</li>
+    </ul>
+
+    <h2>3. Local Wi-Fi Web Server, Customer QR Pages &amp; Multi-TV Sync</h2>
+    <p>To let staff manage menus or call orders from a phone, let guests view menus on their phones, or sync multiple displays inside your shop, SignDeck uses <code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>, and <code>ACCESS_WIFI_STATE</code> permissions strictly on your local network (LAN) unless you initiate an optional external BYOK AI request or Google Play transaction:</p>
+    <ul>
+      <li><strong>Phone Wi-Fi Companion:</strong> Runs a token-protected HTTP server directly on your device over local Wi-Fi and registers a local mDNS service (<code>_signdeck._tcp</code>). Only devices on your local network with the QR/session token can access Manager or Counter Staff controls.</li>
+      <li><strong>Customer QR Pages (<code>/menu</code>, <code>/track</code>, <code>/feedback</code>):</strong> Serves read-only digital menus, live order tracking, and optional 1-tap guest feedback directly from your device over your local shop Wi-Fi. Any feedback submitted by guests is stored exclusively on your device and never transmitted to external servers.</li>
+      <li><strong>Multi-TV Fleet Sync:</strong> Discovers and syncs menus, logos, and playlists with paired SignDeck TVs strictly over your local Wi-Fi network.</li>
+      <li><strong>Idle Auto-Stop:</strong> The local web server can be turned off at any time and automatically pauses after inactivity when configured.</li>
+    </ul>
+
+    <h2>4. Optional AI Copy Tool (BYOK or Local LAN)</h2>
+    <p>All core signage features operate 100% offline. In the Optional AI studio, you control how copy formatting works:</p>
+    <ul>
+      <li><strong>Offline Formatter (Default):</strong> Formats menus entirely on-device with zero network requests.</li>
+      <li><strong>Bring Your Own Key (BYOK):</strong> Only when you explicitly choose this mode and trigger generation, your prompt text and menu snippet are sent directly from your device to the provider you select (Google Gemini, OpenAI, or OpenRouter) using your own API key, subject to that provider's privacy policy.</li>
+      <li><strong>Local / Self-Hosted AI:</strong> Sends prompt text strictly to the local LAN endpoint you specify (such as Ollama or LM Studio on your own shop computer).</li>
+    </ul>
+
+    <h2>5. Photos, Videos, PDFs, CSV &amp; Backups</h2>
+    <p>SignDeck uses Android's privacy-preserving Photo Picker (<code>PickVisualMedia</code>) and Storage Access Framework (<code>OpenDocument</code> / <code>CreateDocument</code>) to read or write only the specific images, videos, CSV menu spreadsheets, printable QR table tent or card PDFs, weekly report and audit CSV exports, or <code>.signdeck.zip</code> backup archives you choose. SignDeck does not request broad storage or media library permissions.</p>
+
+    <h2>6. Google Play Services (Tip Jar, In-App Review &amp; In-App Updates)</h2>
+    <ul>
+      <li><strong>Optional Tip Jar (Google Play Billing):</strong> SignDeck is ad-free and all features are available without purchase. If you choose to support development with an optional tip in Settings, the transaction is processed solely by Google Play Billing (<code>com.android.billingclient</code>). Tips unlock zero extra features. SignDeck never receives, views, or stores your payment card or billing details.</li>
+      <li><strong>In-App Review &amp; In-App Updates:</strong> SignDeck uses the official Google Play In-App Review and Google Play In-App Updates APIs so you can optionally rate the app or check for newer releases directly through Google Play, subject to <a href="https://policies.google.com/privacy" rel="noopener noreferrer">Google's Privacy Policy</a>.</li>
+    </ul>
+
+    <h2>7. Device Boot Auto-Start</h2>
+    <p>If you enable unattended kiosk auto-start in Display Settings, SignDeck uses <code>RECEIVE_BOOT_COMPLETED</code> solely to launch the signage player automatically after your TV or kiosk powers on.</p>
+
+    <h2>8. Data Retention, Restore Snapshots &amp; Deletion</h2>
+    <p>You remain in complete control of your data. SignDeck automatically keeps local rolling restore snapshots in app-private storage so you can undo accidental menu or setting edits. You can export your setup as a local <code>.signdeck.zip</code> archive, clear media caches, feedback, or audit logs inside SignDeck Studio, or permanently delete all stored data by clearing app storage in Android Settings or uninstalling SignDeck.</p>
+
+    <h2>9. Children's Privacy</h2>
+    <p>SignDeck is a commercial digital signage and display utility designed for shops, restaurants, cafes, clinics, and studios, and is not directed at children under 13. SignDeck does not knowingly collect personal information from children.</p>
+
+    <h2>10. Changes &amp; Contact</h2>
+    <p>This privacy policy may be updated as new capabilities are introduced. For privacy questions or support regarding SignDeck, contact the developer at <a href="mailto:privacy@soloprono.com">privacy@soloprono.com</a>.</p>
+
+    <div class="footer">
+      &copy; 2027 SignDeck (com.soloprono.signdeck). Offline-first signage with zero cloud tracking.
+    </div>
+  </main>
+</body>
+</html>
